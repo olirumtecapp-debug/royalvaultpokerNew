@@ -1,0 +1,13 @@
+{
+  "name": "royal-vault-poker",
+  "version": "1.0.0",
+  "description": "Texas Hold'em Poker VIP - 2.5D Realistic Edition (Solo vs AI & Online WebRTC)",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "start": "python -m http.server 8000"
+  },
+  "keywords": ["poker", "texas-holdem", "webrtc", "game"],
+  "author": "Royal Vault Club",
+  "license": "MIT"
+}

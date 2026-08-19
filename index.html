@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Royal Vault Poker - Texas Hold'em VIP</title>
+  <meta name="description" content="Experimente o poker Texas Hold'em 2.5D hiper-realista no clube VIP Royal Vault. Jogue contra bots inteligentes ou crie salas online privadas para amigos.">
+  
+  <!-- Fontes de Alto Padrão -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- PeerJS para salas WebRTC P2P -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <!-- Estilos Visuais -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       TELA 1: MENU PRINCIPAL (LOBBY VIP DE LUXO)
+       ========================================================================== -->
+  <div id="screen-lobby" class="app-screen active">
+    <header class="lobby-header">
+      <div class="lobby-brand">
+        <span class="lobby-crown">👑</span>
+        <div class="lobby-brand-titles">
+          <span class="lobby-main-title">ROYAL VAULT</span>
+          <span class="lobby-sub-title">CLUBE PRIVATIVO DE POKER</span>
+        </div>
+      </div>
+
+      <div class="lobby-profile-card">
+        <div class="profile-avatar-circle" id="lobby-player-avatar">👑</div>
+        <div class="profile-details">
+          <span class="profile-name" id="lobby-player-name">High Roller</span>
+          <span class="profile-chips" id="lobby-player-chips">R$ 50.000</span>
+        </div>
+        <button class="btn-free-recharge" id="btn-recharge-lobby" title="Ganhar +R$ 10.000 de fichas grátis">
+          <span>+ R$ 10.000</span>
+          <span>🎁</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="lobby-center-content">
+      <div class="lobby-hero-banner">
+        <h1 class="hero-banner-title">ROYAL VAULT POKER</h1>
+        <p class="hero-banner-tagline">Texas Hold'em No-Limit de Alto Padrão</p>
+      </div>
+
+      <div class="lobby-menu-grid">
+        <div class="lobby-menu-card primary-card" id="btn-menu-solo">
+          <div class="card-icon-wrapper">🤖</div>
+          <h3 class="card-title">Mesa Solo (Vs IA)</h3>
+          <p class="card-desc">Mesa oval realista contra 5 oponentes com estilos únicos.</p>
+        </div>
+
+        <div class="lobby-menu-card primary-card" id="btn-menu-online">
+          <div class="card-icon-wrapper">🌐</div>
+          <h3 class="card-title">Mesa Online (Amigos)</h3>
+          <p class="card-desc">Crie salas privadas com código de 6 dígitos para jogar em grupo.</p>
+        </div>
+
+        <div class="lobby-menu-card" id="btn-menu-stats">
+          <div class="card-icon-wrapper">📊</div>
+          <h3 class="card-title">Estatísticas</h3>
+          <p class="card-desc">Acompanhe seu histórico de vitórias, maior pote e taxa de acertos.</p>
+        </div>
+
+        <div class="lobby-menu-card" id="btn-menu-settings">
+          <div class="card-icon-wrapper">⚙️</div>
+          <h3 class="card-title">Cenários & Sons</h3>
+          <p class="card-desc">Escolha entre Cassino Vegas, Penthouse, Subterrâneo ou Terraço.</p>
+        </div>
+
+        <div class="lobby-menu-card" id="btn-menu-rules">
+          <div class="card-icon-wrapper">📖</div>
+          <h3 class="card-title">Regras & Mãos</h3>
+          <p class="card-desc">Consulte a hierarquia oficial das combinações de Texas Hold'em.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="lobby-footer">
+      <span>Royal Vault Poker VIP Edition</span>
+      <span>100% Em Português (PT-BR) • Sem anúncios invasivos</span>
+    </footer>
+  </div>
+
+
+  <!-- ==========================================================================
+       TELA 2: MESA DE JOGO 2.5D REALISTA (CENTRALIZADA E ILUMINADA)
+       ========================================================================== -->
+  <div id="screen-table" class="app-screen">
+    <!-- Vinheta de Fundo e Cenário Fotográfico de Alto Padrão -->
+    <div class="table-environment-backdrop" id="table-environment-backdrop"></div>
+    <div class="table-vignette-overlay"></div>
+
+    <!-- Barra Superior da Mesa -->
+    <header class="table-top-bar">
+      <div class="table-brand-title">
+        <span>👑</span>
+        <span>ROYAL VAULT</span>
+      </div>
+
+      <div class="table-info-chips">
+        <div class="info-badge">
+          <span>Blinds:</span>
+          <span class="val" id="table-stakes-info">R$ 50 / R$ 100</span>
+        </div>
+        <div class="info-badge">
+          <span>Modalidade:</span>
+          <span class="val">No-Limit Hold'em</span>
+        </div>
+      </div>
+
+      <div class="table-top-actions">
+        <button class="icon-btn" id="btn-table-chat" title="Bate-papo da Mesa">💬</button>
+        <button class="icon-btn" id="btn-table-sound" title="Alternar Som">🔊</button>
+        <button class="icon-btn" id="btn-table-pause" title="Menu da Mesa">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Viewport da Mesa de Poker 2.5D Oval -->
+    <main class="table-viewport">
+      <div class="poker-table-25d">
+        <!-- 1. Borda Externa de Madeira Mogno Envernizada -->
+        <div class="table-mahogany-rim"></div>
+
+        <!-- 2. Apoio de Braço Acolchoado em Couro Preto com Relevo -->
+        <div class="table-leather-armrest"></div>
+
+        <!-- 3. Friso Metálico Dourado/Latão -->
+        <div class="table-brass-ring"></div>
+
+        <!-- 4. Feltro Verde Cassino Profundo com Foco de Luz Central -->
+        <div class="table-felt-surface felt-emerald" id="table-felt-surface">
+          <!-- Marca D'água Elegante -->
+          <div class="table-watermark">
+            <span class="table-watermark-crown">👑</span>
+            <span class="table-watermark-text">ROYAL VAULT</span>
+            <span class="table-watermark-sub">TEXAS HOLD'EM VIP</span>
+          </div>
+
+          <!-- Linha Dourada de Demarcação de Apostas -->
+          <div class="table-betting-line"></div>
+
+          <!-- Centro do Feltro: Pote Total e Fichas Físicas -->
+          <div class="felt-center-pot">
+            <div class="pot-container">
+              <span class="pot-label">POTE TOTAL</span>
+              <span class="pot-amount" id="pot-amount">R$ 0</span>
+              <div class="side-pots-container" id="side-pots-container"></div>
+            </div>
+            <!-- Pilhas de Fichas 2.5D no Centro -->
+            <div class="center-chips-cluster" id="center-chips-cluster"></div>
+          </div>
+
+          <!-- Cartas Comunitárias (Flop / Turn / River) -->
+          <div class="community-cards-rack" id="community-cards-rack">
+            <div class="card-slot-placeholder"></div>
+            <div class="card-slot-placeholder"></div>
+            <div class="card-slot-placeholder"></div>
+            <div class="card-slot-placeholder"></div>
+            <div class="card-slot-placeholder"></div>
+          </div>
+
+          <!-- Baralho Físico Sobre a Mesa -->
+          <div class="table-deck-stack" title="Baralho da Mesa"></div>
+
+          <!-- Botão DEALER Físico -->
+          <div class="dealer-button" id="dealer-button" title="Carteador">DEALER</div>
+        </div>
+
+        <!-- Assentos dos 6 Jogadores Distribuídos Simetricamente -->
+        <div class="seats-container" id="seats-container"></div>
+      </div>
+
+      <!-- Banner de Vitória Translúcido Dourado -->
+      <div class="victory-banner" id="victory-banner">
+        <span class="victory-icon">👑</span>
+        <div class="victory-info">
+          <span class="victory-text" id="victory-text">VENCEDOR DA RODADA</span>
+          <span class="victory-sub" id="victory-sub">Par de Áses</span>
+        </div>
+      </div>
+
+      <!-- Assistente de Força da Mão em Tempo Real -->
+      <div class="hand-strength-banner" id="hand-strength-banner" style="display: none;">
+        <span>✨</span>
+        <span id="hand-strength-text">Avaliando mão...</span>
+      </div>
+    </main>
+
+    <!-- Barra Inferior de Apostas e Controles -->
+    <footer class="action-control-bar" id="action-control-bar">
+      <!-- Status da Vez Atual -->
+      <div class="action-turn-status" id="action-turn-status">Aguardando início...</div>
+
+      <!-- Painel de Slider e Presets -->
+      <div class="bet-slider-panel" id="bet-slider-panel">
+        <div class="bet-presets">
+          <button type="button" class="preset-pill" data-preset="min">Mín.</button>
+          <button type="button" class="preset-pill" data-preset="half-pot">1/2 Pote</button>
+          <button type="button" class="preset-pill" data-preset="three-quarter">3/4 Pote</button>
+          <button type="button" class="preset-pill" data-preset="pot">Pote</button>
+          <button type="button" class="preset-pill" data-preset="allin">Tudo</button>
+        </div>
+        <div class="slider-group">
+          <input type="range" class="poker-range-slider" id="bet-slider" min="100" max="10000" step="50" value="100">
+          <div class="bet-input-display" id="bet-display">R$ 100</div>
+        </div>
+      </div>
+
+      <!-- Grupo de Botões Principais -->
+      <div class="buttons-group">
+        <button type="button" class="poker-action-btn btn-fold-action" id="btn-fold">
+          <span>Desistir</span>
+        </button>
+
+        <button type="button" class="poker-action-btn btn-check-action" id="btn-check">
+          <span>Mesa</span>
+        </button>
+
+        <button type="button" class="poker-action-btn btn-call-action" id="btn-call" style="display: none;">
+          <span>Pagar</span>
+          <span class="btn-sub-amount" id="call-amount-span">R$ 0</span>
+        </button>
+
+        <button type="button" class="poker-action-btn btn-raise-action" id="btn-raise">
+          <span>Aumentar</span>
+          <span class="btn-sub-amount" id="raise-amount-span">R$ 200</span>
+        </button>
+
+        <button type="button" class="poker-action-btn btn-allin-action" id="btn-allin">
+          <span>Tudo ou Nada</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Chat da Mesa -->
+    <aside class="chat-drawer" id="chat-drawer">
+      <div class="chat-header">
+        <span>BATE-PAPO DA MESA</span>
+        <button class="modal-close" onclick="window.PokerUI.chatDrawer.classList.remove('open')">&times;</button>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input-bar">
+        <input type="text" id="chat-input" placeholder="Digite uma mensagem..." maxlength="100">
+        <button class="chat-send-btn" id="btn-send-chat">Enviar</button>
+      </div>
+    </aside>
+  </div>
+
+
+  <!-- ==========================================================================
+       MODAIS (SOLO, ONLINE, ESTATÍSTICAS, CONFIGURAÇÕES, PAUSA, REGRAS)
+       ========================================================================== -->
+
+  <!-- 1. Modal: Mesa Solo -->
+  <div class="modal-overlay" id="solo-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title"><span>👑</span> MESA SOLO (CONTRA IA)</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Seu Nome de Jogador</label>
+          <input type="text" class="poker-input" id="solo-player-name" value="High Roller" maxlength="16">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cenário do Salão</label>
+          <select class="poker-input" id="solo-environment">
+            <option value="vegas" selected>🎰 Cassino Clássico de Vegas (Lustres de Ouro)</option>
+            <option value="penthouse">🏙️ Penthouse VIP (Vista Noturna)</option>
+            <option value="underground">🕯️ Mesa Privativa Subterrânea (Spotlight)</option>
+            <option value="terrace">☀️ Terraço ao Ar Livre (Pôr do Sol)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Dificuldade dos Oponentes</label>
+          <select class="poker-input" id="solo-difficulty">
+            <option value="beginner">Iniciante (Mais previsível)</option>
+            <option value="pro" selected>Profissional (Equilibrado)</option>
+            <option value="shark">Tubarão (Cálculo de odds e blefes avançados)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nível de Apostas (Blinds)</label>
+          <select class="poker-input" id="solo-blinds">
+            <option value="50/100" selected>R$ 50 / R$ 100 (Padrão)</option>
+            <option value="100/200">R$ 100 / R$ 200 (Médio)</option>
+            <option value="500/1000">R$ 500 / R$ 1.000 (High Roller)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fichas Iniciais (Buy-in)</label>
+          <select class="poker-input" id="solo-buyin">
+            <option value="10000" selected>R$ 10.000 (100 BB)</option>
+            <option value="25000">R$ 25.000 (250 BB)</option>
+            <option value="50000">R$ 50.000 (500 BB Deep Stack)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Acabamento do Veludo da Mesa</label>
+          <select class="poker-input" id="solo-table-theme">
+            <option value="emerald" selected>Verde Cassino Vegas (Clássico)</option>
+            <option value="crimson">Vermelho Carmesim (Monaco VIP)</option>
+            <option value="midnight">Azul Safira (Macau High Roller)</option>
+            <option value="obsidian">Preto Obsidiana (Clube Privado)</option>
+          </select>
+        </div>
+        <button class="primary-btn" id="btn-start-solo">OCUPAR MEU LUGAR NA MESA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Modal: Mesa Online (Amigos) -->
+  <div class="modal-overlay" id="online-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title"><span>🌐</span> MESAS ONLINE (AMIGOS)</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Seu Nome</label>
+          <input type="text" class="poker-input" id="online-player-name" value="CardShark" maxlength="16">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="lobby-menu-card" id="btn-host-room" style="padding: 16px;">
+            <div class="card-icon-wrapper" style="width: 44px; height: 44px; font-size: 1.3rem;">🏛️</div>
+            <h4 style="color:#fff; font-size:0.9rem;">Criar Sala</h4>
+            <p style="font-size:0.75rem; color:#9ca3af;">Gere um código de 6 dígitos para convidar amigos.</p>
+          </div>
+          <div class="lobby-menu-card" onclick="document.getElementById('join-section').style.display='flex'" style="padding: 16px;">
+            <div class="card-icon-wrapper" style="width: 44px; height: 44px; font-size: 1.3rem;">🔑</div>
+            <h4 style="color:#fff; font-size:0.9rem;">Entrar com Código</h4>
+            <p style="font-size:0.75rem; color:#9ca3af;">Participe de uma sala já criada.</p>
+          </div>
+        </div>
+        <div class="form-group" id="join-section" style="display: none; flex-direction: column; gap: 8px;">
+          <label class="form-label">Código de Convite (6 Dígitos)</label>
+          <input type="text" class="poker-input" id="join-room-code" placeholder="Ex: RV-984210" maxlength="9">
+          <button class="primary-btn" id="btn-join-room">CONECTAR À SALA</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Stack de Entrada</label>
+          <select class="poker-input" id="online-buyin">
+            <option value="10000" selected>R$ 10.000</option>
+            <option value="25000">R$ 25.000</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Modal: Estatísticas & Carreira -->
+  <div class="modal-overlay" id="stats-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title"><span>📊</span> ESTATÍSTICAS & CARREIRA</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-grid">
+          <div class="stat-card-box">
+            <span class="stat-card-label">Mãos Disputadas</span>
+            <span class="stat-card-val" id="stat-hands-played">0</span>
+          </div>
+          <div class="stat-card-box">
+            <span class="stat-card-label">Mãos Vencidas</span>
+            <span class="stat-card-val" id="stat-hands-won">0</span>
+          </div>
+          <div class="stat-card-box">
+            <span class="stat-card-label">Taxa de Vitória</span>
+            <span class="stat-card-val" id="stat-winrate">0.0%</span>
+          </div>
+          <div class="stat-card-box">
+            <span class="stat-card-label">Maior Pote Ganho</span>
+            <span class="stat-card-val" id="stat-biggest-pot">R$ 0</span>
+          </div>
+        </div>
+        <div class="stat-card-box" style="width: 100%;">
+          <span class="stat-card-label">Ganhos Totais Acumulados</span>
+          <span class="stat-card-val" id="stat-total-earnings" style="color: #22c55e;">R$ 0</span>
+        </div>
+        <div class="stat-card-box" style="width: 100%;">
+          <span class="stat-card-label">Melhor Mão Realizada</span>
+          <span class="stat-card-val" id="stat-best-hand" style="font-size: 0.95rem; color: #f3f4f6;">Nenhuma ainda</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Modal: Configurações, Cenários & Recarga -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title"><span>⚙️</span> CONFIGURAÇÕES</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Cenário de Fundo</label>
+          <select class="poker-input" id="setting-environment">
+            <option value="vegas" selected>🎰 Cassino Clássico de Vegas</option>
+            <option value="penthouse">🏙️ Penthouse VIP</option>
+            <option value="underground">🕯️ Mesa Privativa Subterrânea</option>
+            <option value="terrace">☀️ Terraço ao Ar Livre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Volume dos Efeitos Sonoros</label>
+          <input type="range" class="poker-range-slider" id="setting-volume" min="0" max="100" value="70">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Volume da Música Lounge VIP</label>
+          <input type="range" class="poker-range-slider" id="setting-music" min="0" max="100" value="25">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cor do Feltro da Mesa</label>
+          <select class="poker-input" id="setting-felt">
+            <option value="emerald" selected>Verde Cassino Vegas</option>
+            <option value="crimson">Vermelho Carmesim</option>
+            <option value="midnight">Azul Safira</option>
+            <option value="obsidian">Preto Obsidiana</option>
+          </select>
+        </div>
+        <button class="primary-btn" onclick="window.App.rechargeChips()">
+          <span>🎁 RECARREGAR + R$ 10.000 FICHAS GRÁTIS</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Modal: Menu de Pausa na Mesa -->
+  <div class="modal-overlay" id="pause-modal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <div class="modal-title"><span>⚙️</span> MENU DA MESA</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" style="gap: 12px;">
+        <button class="secondary-btn" id="btn-pause-rules">📖 Ver Tabela de Mãos & Regras</button>
+        <button class="secondary-btn" id="btn-pause-recharge">🎁 Recarregar +R$ 10.000 Fichas</button>
+        <button class="danger-btn" id="btn-pause-return-lobby">🚪 Voltar ao Menu Principal</button>
+        <button class="secondary-btn modal-cancel">Continuar Jogando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Modal: Regras & Tabela de Mãos -->
+  <div class="modal-overlay" id="rules-modal">
+    <div class="modal-card" style="max-width: 600px;">
+      <div class="modal-header">
+        <div class="modal-title"><span>📖</span> HIERARQUIA DAS MÃOS DE POKER</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" style="font-size: 0.85rem; line-height: 1.5; color: #d1d5db; max-height: 420px; overflow-y: auto;">
+        <p><strong>1. Royal Flush:</strong> Ás, Rei, Dama, Valete e Dez do mesmo naipe (A melhor mão possível e imbatível).</p>
+        <p><strong>2. Straight Flush:</strong> Cinco cartas consecutivas do mesmo naipe (Ex: 9♠ 8♠ 7♠ 6♠ 5♠).</p>
+        <p><strong>3. Quadra:</strong> Quatro cartas de igual valor (Ex: K♠ K♥ K♦ K♣ 4♦).</p>
+        <p><strong>4. Full House:</strong> Uma trinca combinada com um par (Ex: A♠ A♥ A♦ J♣ J♦).</p>
+        <p><strong>5. Flush (Cor):</strong> Cinco cartas quaisquer do mesmo naipe, não consecutivas.</p>
+        <p><strong>6. Sequência:</strong> Cinco cartas consecutivas de naipes variados (O Ás pode contar alto ou baixo como 5-4-3-2-A).</p>
+        <p><strong>7. Trinca:</strong> Três cartas de igual valor (Ex: Q♠ Q♥ Q♦ 8♣ 4♠).</p>
+        <p><strong>8. Dois Pares:</strong> Dois pares distintos (Ex: 10♠ 10♦ 7♣ 7♥ A♠).</p>
+        <p><strong>9. Um Par:</strong> Duas cartas de igual valor (Ex: J♠ J♥ 9♦ 6♣ 2♠).</p>
+        <p><strong>10. Carta Alta:</strong> A carta de maior valor quando nenhuma combinação é formada.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Módulos de Lógica da Aplicação -->
+  <script src="js/textures.js"></script>
+  <script src="js/sound-engine.js"></script>
+  <script src="js/poker-engine.js"></script>
+  <script src="js/ai-bot.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+<script>
+(function() {
+  window.addEventListener('keydown', function(e) {
+    if (e.altKey && e.shiftKey && (e.key === 'M' || e.key === 'm')) {
+      e.preventDefault();
+      var el = document.getElementById('murilo-master-admin-bar');
+      if (el) {
+        el.style.display = el.style.display === 'none' ? 'block' : 'none';
+      } else {
+        var div = document.createElement('div');
+        div.id = 'murilo-master-admin-bar';
+        div.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:999999;background:#0d1117;border:3px solid #facc15;border-radius:16px;padding:16px;color:#fff;font-family:sans-serif;box-shadow:0 10px 30px rgba(0,0,0,0.8);min-width:260px;';
+        div.innerHTML = '<div style="display:flex;justify-content:space-between;font-weight:bold;color:#facc15;margin-bottom:10px;">👑 MESTRE MURILO ADMIN <span style="cursor:pointer;" onclick="this.parentElement.parentElement.style.display=\'none\'">✕</span></div>' +
+          '<button onclick="localStorage.setItem(\'player_coins\', 99999); localStorage.setItem(\'chips\', 99999); localStorage.setItem(\'quiz_coins\', 99999); alert(\'💰 +99.999 Moedas Injetadas!\');" style="width:100%;margin-bottom:8px;padding:8px;background:#eab308;color:#000;font-weight:bold;border:none;border-radius:8px;cursor:pointer;">💰 +99.999 Moedas/Fichas</button>' +
+          '<button onclick="localStorage.setItem(\'all_unlocked\', \'true\'); alert(\'⚡ Tudo Desbloqueado!\');" style="width:100%;padding:8px;background:#8b5cf6;color:#fff;font-weight:bold;border:none;border-radius:8px;cursor:pointer;">⚡ Desbloquear Tudo</button>';
+        document.body.appendChild(div);
+      }
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

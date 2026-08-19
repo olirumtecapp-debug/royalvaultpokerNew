@@ -1,0 +1,1527 @@
+/* ==========================================================================
+   ROYAL VAULT POKER - ESTILIZAÇÃO HIPER-REALISTA 2.5D (MESA OVAL ILUMINADA)
+   ========================================================================== */
+
+:root {
+  --gold-primary: #e6ca65;
+  --gold-metallic: linear-gradient(135deg, #fff3b0 0%, #d4af37 50%, #aa8010 100%);
+  --gold-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+  --bg-casino: #07080a;
+  --panel-bg: rgba(14, 17, 24, 0.94);
+  --panel-border: rgba(212, 175, 55, 0.35);
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --btn-fold: linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%);
+  --btn-call: linear-gradient(135deg, #854d0e 0%, #451a03 100%);
+  --btn-raise: linear-gradient(135deg, #15803d 0%, #052e16 100%);
+  --btn-allin: linear-gradient(135deg, #b91c1c 0%, #991b1b 50%, #450a0a 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-casino);
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   TRANSIÇÕES DE TELA (LOBBY VIP <-> MESA DE JOGO)
+   ========================================================================== */
+
+.app-screen {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  transform: scale(0.98);
+  display: none;
+}
+
+.app-screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+  display: flex;
+}
+
+/* ==========================================================================
+   1. MENU PRINCIPAL (LOBBY VIP DE LUXO)
+   ========================================================================== */
+
+#screen-lobby {
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: 
+    linear-gradient(180deg, rgba(7, 8, 10, 0.82) 0%, rgba(7, 8, 10, 0.94) 100%),
+    url('../assets/casino_night_bg.jpg') center/cover no-repeat;
+  z-index: 10;
+}
+
+.lobby-header {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: rgba(14, 17, 22, 0.92);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(14px);
+  z-index: 20;
+}
+
+.lobby-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lobby-crown {
+  font-size: 1.8rem;
+  color: #f1c40f;
+  filter: drop-shadow(0 0 8px rgba(241, 196, 15, 0.6));
+}
+
+.lobby-brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.lobby-main-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: 3px;
+  color: var(--gold-primary);
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+.lobby-sub-title {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.lobby-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.profile-avatar-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #23272e;
+  border: 2px solid var(--gold-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.profile-chips {
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--gold-primary);
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+.btn-free-recharge {
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-primary);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.btn-free-recharge:hover {
+  background: var(--gold-metallic);
+  color: #111827;
+  transform: scale(1.04);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+}
+
+.lobby-center-content {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin: auto 0;
+  z-index: 20;
+}
+
+.lobby-hero-banner {
+  text-align: center;
+}
+
+.hero-banner-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  background: var(--gold-metallic);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+}
+
+.hero-banner-tagline {
+  font-size: 0.95rem;
+  color: #d1d5db;
+  letter-spacing: 1.5px;
+  margin-top: 6px;
+}
+
+.lobby-menu-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.lobby-menu-card {
+  background: rgba(14, 17, 24, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+.lobby-menu-card:hover {
+  border-color: var(--gold-primary);
+  background: rgba(24, 28, 38, 0.95);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), var(--gold-shadow);
+}
+
+.lobby-menu-card.primary-card {
+  border-color: rgba(212, 175, 55, 0.4);
+  background: linear-gradient(180deg, rgba(28, 34, 46, 0.94) 0%, rgba(14, 17, 24, 0.94) 100%);
+}
+
+.card-icon-wrapper {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  transition: transform 0.2s ease;
+}
+
+.lobby-menu-card:hover .card-icon-wrapper {
+  transform: scale(1.1);
+  border-color: var(--gold-primary);
+  background: rgba(212, 175, 55, 0.15);
+}
+
+.card-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.card-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.lobby-footer {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #6b7280;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 12px;
+  z-index: 20;
+}
+
+/* ==========================================================================
+   2. MESA DE POKER 2.5D REALISTA (CENTRALIZADA E ILUMINADA)
+   ========================================================================== */
+
+#screen-table {
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  background-color: #060709;
+  overflow: hidden;
+}
+
+/* Cenário de Fundo & Vinheta Suave */
+.table-environment-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/vegas_bg.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.55) blur(2px);
+  transform: scale(1.03);
+  z-index: 1;
+  pointer-events: none;
+  transition: background-image 0.5s ease;
+}
+
+.table-vignette-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.88) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Topo da Mesa */
+.table-top-bar {
+  width: 100%;
+  height: 46px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background: linear-gradient(180deg, rgba(8, 10, 14, 0.95) 0%, rgba(8, 10, 14, 0.5) 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.table-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+  color: var(--gold-primary);
+}
+
+.table-info-chips {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+}
+
+.info-badge {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-badge .val {
+  font-weight: 800;
+  color: var(--gold-primary);
+}
+
+.table-top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  color: #e5e7eb;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  pointer-events: auto;
+}
+
+.icon-btn:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--gold-primary);
+  transform: scale(1.05);
+}
+
+/* Viewport Central da Mesa 2.5D */
+.table-viewport {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  padding: 4px 0;
+  pointer-events: none;
+}
+
+/* Mesa Oval 2.5D Centralizada */
+.poker-table-25d {
+  position: relative;
+  width: min(1040px, 86vw);
+  height: min(530px, 58vh);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 280px / 160px;
+  margin: auto;
+  pointer-events: none;
+}
+
+/* 1. Borda de Madeira Mogno Polida */
+.table-mahogany-rim {
+  position: absolute;
+  inset: -16px;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 50%, #3e1b0c 0%, #1f0b04 80%, #0d0401 100%);
+  box-shadow: 
+    0 25px 65px rgba(0, 0, 0, 0.95),
+    0 10px 25px rgba(0, 0, 0, 0.8),
+    inset 0 2px 6px rgba(255, 255, 255, 0.25),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.9);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 2. Apoio de Braço Acolchoado em Couro Preto com Relevo */
+.table-leather-armrest {
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 20%, #2c3038 0%, #171a20 60%, #0d0f12 100%);
+  border: 14px solid #14171d;
+  box-shadow: 
+    inset 0 4px 14px rgba(0, 0, 0, 0.95),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.1),
+    0 4px 14px rgba(0, 0, 0, 0.85);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 3. Friso de Latão/Dourado Metálico */
+.table-brass-ring {
+  position: absolute;
+  inset: 12px;
+  border-radius: inherit;
+  border: 2px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 
+    0 0 10px rgba(212, 175, 55, 0.25),
+    inset 0 0 10px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 4. Superfície do Feltro de Veludo com Foco de Luz Central */
+.table-felt-surface {
+  position: absolute;
+  inset: 16px;
+  border-radius: inherit;
+  overflow: hidden;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Temas de Feltro */
+.felt-emerald {
+  background: radial-gradient(ellipse at 50% 50%, #166534 0%, #14532d 38%, #064e3b 72%, #022c22 100%);
+}
+
+.felt-crimson {
+  background: radial-gradient(ellipse at 50% 50%, #991b1b 0%, #7f1d1d 38%, #450a0a 72%, #280505 100%);
+}
+
+.felt-midnight {
+  background: radial-gradient(ellipse at 50% 50%, #1e40af 0%, #1e3a8a 38%, #172554 72%, #0b112c 100%);
+}
+
+.felt-obsidian {
+  background: radial-gradient(ellipse at 50% 50%, #374151 0%, #1f2937 38%, #111827 72%, #030712 100%);
+}
+
+/* Marca D'água Elegante */
+.table-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.table-watermark-crown { font-size: 3.2rem; color: #fff; }
+.table-watermark-text {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  letter-spacing: 5px;
+  color: #fff;
+}
+.table-watermark-sub { font-size: 0.72rem; letter-spacing: 3px; color: #fff; }
+
+/* Linha Dourada de Demarcação de Apostas */
+.table-betting-line {
+  position: absolute;
+  inset: 38px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(212, 175, 55, 0.28);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Centro da Mesa: Pote & Fichas Físicas */
+.felt-center-pot {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.pot-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: rgba(8, 10, 14, 0.88);
+  padding: 4px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.pot-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #d1d5db;
+  font-weight: 700;
+}
+
+.pot-amount {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--gold-primary);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.side-pots-container {
+  display: flex;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.side-pot-badge {
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #f3f4f6;
+}
+
+.center-chips-cluster {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 24px;
+}
+
+/* Cartas Comunitárias (Flop / Turn / River) */
+.community-cards-rack {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 8px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.card-slot-placeholder {
+  width: 54px;
+  height: 78px;
+  border-radius: 6px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Baralho Físico Sobre a Mesa (Shoe Deck 3D) */
+.table-deck-stack {
+  position: absolute;
+  top: 30%;
+  right: 22%;
+  width: 46px;
+  height: 64px;
+  background: linear-gradient(135deg, #0d4a2b 0%, #062b18 100%);
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  box-shadow: 
+    -2px 2px 0 #1b4332,
+    -4px 4px 0 #2d6a4f,
+    -6px 6px 0 #40916c,
+    -8px 8px 14px rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+
+.table-deck-stack::after {
+  content: '👑';
+  font-size: 1.2rem;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+/* Botão DEALER Físico em Acrílico */
+.dealer-button {
+  position: absolute;
+  top: 42%;
+  left: 36%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 70%, #94a3b8 100%);
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+  z-index: 7;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ==========================================================================
+   ASSENTOS DOS JOGADORES (DISTRIBUIÇÃO SIMÉTRICA AO REDOR DA BORDA)
+   ========================================================================== */
+
+.seats-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.player-seat {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+}
+
+/* Posicionamento dos 6 Assentos */
+.seat-pos-0 { top: 84%; left: 50%; }  /* Hero (Jogador Principal - Centro Inferior Elevado) */
+.seat-pos-1 { top: 70%; left: 6%; }   /* Oponente 1 (Inferior Esquerdo) */
+.seat-pos-2 { top: 24%; left: 6%; }   /* Oponente 2 (Superior Esquerdo) */
+.seat-pos-3 { top: 2%; left: 50%; }   /* Oponente 3 (Superior Centro) */
+.seat-pos-4 { top: 24%; left: 94%; }  /* Oponente 4 (Superior Direito) */
+.seat-pos-5 { top: 70%; left: 94%; }  /* Oponente 5 (Inferior Direito) */
+
+/* Hero: Estrutura Vertical */
+.player-seat.seat-pos-0 {
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.player-box {
+  width: 130px;
+  background: rgba(12, 15, 20, 0.95);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  position: relative;
+  transition: all 0.25s ease;
+  pointer-events: auto;
+}
+
+.player-seat.active-turn .player-box {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.75), 0 8px 24px rgba(0, 0, 0, 0.9);
+  transform: scale(1.04);
+}
+
+.player-seat.folded .player-box {
+  opacity: 0.45;
+  filter: grayscale(0.8);
+}
+
+.player-seat.winner .player-box {
+  border-color: #22c55e;
+  box-shadow: 0 0 25px rgba(34, 197, 94, 0.8);
+  animation: winPulse 1.2s infinite alternate;
+}
+
+@keyframes winPulse {
+  0% { transform: scale(1.02); }
+  100% { transform: scale(1.06); }
+}
+
+/* Temporizador Circular */
+.turn-timer-svg {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  display: none;
+}
+
+.player-seat.active-turn .turn-timer-svg { display: block; }
+.timer-track { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 2.5; }
+.timer-progress { fill: none; stroke: var(--gold-primary); stroke-width: 3; stroke-dasharray: 400; stroke-dashoffset: 0; transition: stroke-dashoffset 0.1s linear; }
+
+.player-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.player-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #23272e;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.player-info-text {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+}
+
+.player-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f3f4f6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-chips-display {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--gold-primary);
+}
+
+.player-action-badge {
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #d1d5db;
+  letter-spacing: 0.5px;
+  min-height: 14px;
+}
+
+.action-fold, .action-desistiu { background: #7f1d1d; color: #fecaca; }
+.action-check, .action-mesa { background: #1e3a8a; color: #bfdbfe; }
+.action-call, .action-pagou { background: #854d0e; color: #fef08a; }
+.action-raise, .action-aumentou { background: #14532d; color: #bbf7d0; }
+.action-all-in, .action-tudo-ou-nada { background: #b91c1c; color: #fff; font-weight: 900; }
+
+.player-bet-chips {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--gold-primary);
+}
+
+/* ==========================================================================
+   CARTAS DE POKER DE ALTA FIDELIDADE
+   ========================================================================== */
+
+.player-cards-container {
+  display: flex;
+  gap: 4px;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.poker-card {
+  width: 42px;
+  height: 58px;
+  border-radius: 5px;
+  position: relative;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.75));
+  transition: transform 0.25s ease;
+  pointer-events: auto;
+}
+
+/* Cartas do Jogador Hero */
+.seat-pos-0 .player-cards-container {
+  gap: 0;
+  min-height: 88px;
+  margin-bottom: 2px;
+}
+
+.seat-pos-0 .poker-card {
+  width: 64px;
+  height: 90px;
+  border-radius: 7px;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.9));
+}
+
+.seat-pos-0 .poker-card:nth-child(1) {
+  transform: rotate(-6deg) translateX(4px);
+  z-index: 1;
+}
+
+.seat-pos-0 .poker-card:nth-child(2) {
+  transform: rotate(6deg) translateX(-4px) translateY(-2px);
+  z-index: 2;
+}
+
+.seat-pos-0 .poker-card:hover {
+  transform: translateY(-8px) scale(1.06);
+  z-index: 10;
+}
+
+/* Cartas Comunitárias */
+.community-cards-rack .poker-card {
+  width: 54px;
+  height: 78px;
+  border-radius: 6px;
+  filter: drop-shadow(0 5px 12px rgba(0,0,0,0.8));
+  animation: cardDrop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes cardDrop {
+  from { transform: translateY(-16px) scale(1.08); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px 6px;
+  overflow: hidden;
+}
+
+.card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: 
+    radial-gradient(circle at 50% 50%, #0d4a2b 0%, #062b18 80%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.15) 0, rgba(255,255,255,0.15) 2px, transparent 2px, transparent 5px);
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.poker-card:not(.flipped) .card-back {
+  display: none !important;
+}
+
+.poker-card.flipped .card-face {
+  display: none !important;
+}
+
+.card-face.red { color: #dc2626; }
+.card-face.black { color: #111827; }
+
+.card-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.card-corner.top-left { align-self: flex-start; }
+.card-corner.bottom-right { align-self: flex-end; transform: rotate(180deg); }
+.card-rank { font-family: 'Montserrat', sans-serif; font-size: 0.92rem; font-weight: 900; }
+.card-suit-mini { font-size: 0.7rem; }
+
+.seat-pos-0 .card-rank { font-size: 1.25rem; }
+.seat-pos-0 .card-suit-mini { font-size: 0.95rem; }
+
+.card-center-suit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.6rem;
+}
+
+.seat-pos-0 .card-center-suit {
+  font-size: 2.3rem;
+}
+
+.community-cards-rack .card-rank { font-size: 1.1rem; }
+.community-cards-rack .card-suit-mini { font-size: 0.8rem; }
+.community-cards-rack .card-center-suit { font-size: 2rem; }
+
+.card-back-crown {
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   FICHAS DE POKER DE CERÂMICA
+   ========================================================================== */
+
+.realistic-chips-cluster {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.chip-stack-column {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  margin-top: auto;
+}
+
+.clay-chip {
+  width: 26px;
+  height: 6px;
+  border-radius: 13px / 3px;
+  position: relative;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  margin-top: -3px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.clay-chip.chip-blue { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%); }
+.clay-chip.chip-red { background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); }
+.clay-chip.chip-black { background: linear-gradient(180deg, #374151 0%, #111827 100%); }
+.clay-chip.chip-green { background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); }
+.clay-chip.chip-purple { background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); }
+.clay-chip.chip-white { background: linear-gradient(180deg, #f3f4f6 0%, #d1d5db 100%); }
+
+/* ==========================================================================
+   BANNER DE VITÓRIA VIP & ASSISTENTE
+   ========================================================================== */
+
+.victory-banner {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translate(-50%, -20px) scale(0.9);
+  background: rgba(14, 17, 24, 0.96);
+  border: 2px solid var(--gold-primary);
+  border-radius: 16px;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), 0 0 35px rgba(212, 175, 55, 0.55);
+  z-index: 120;
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.victory-banner.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.victory-icon {
+  font-size: 2.4rem;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.8));
+}
+
+.victory-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.victory-text {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--gold-primary);
+  letter-spacing: 1px;
+}
+
+.victory-sub {
+  font-size: 0.82rem;
+  color: #f3f4f6;
+  margin-top: 2px;
+}
+
+.hand-strength-banner {
+  position: absolute;
+  bottom: 124px;
+  background: rgba(10, 12, 16, 0.94);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  padding: 6px 20px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+  z-index: 80;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   BARRA INFERIOR DE APOSTAS & CONTROLES (Z-INDEX 10000 - TOTALMENTE CLICÁVEL)
+   ========================================================================== */
+
+.action-control-bar {
+  width: 100%;
+  max-width: 980px;
+  padding: 6px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 10000;
+  pointer-events: auto;
+  background: linear-gradient(0deg, rgba(8, 9, 11, 0.98) 0%, rgba(8, 9, 11, 0.88) 85%, transparent 100%);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.action-turn-status {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #9ca3af;
+  letter-spacing: 0.5px;
+  padding: 3px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: fit-content;
+  margin: 0 auto;
+  transition: all 0.25s ease;
+}
+
+.action-turn-status.status-hero-turn {
+  color: var(--gold-primary);
+  background: rgba(212, 175, 55, 0.15);
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.4);
+  animation: heroTurnPulse 1.2s infinite alternate;
+}
+
+@keyframes heroTurnPulse {
+  0% { transform: scale(0.98); }
+  100% { transform: scale(1.02); }
+}
+
+.action-control-bar.hero-turn-active {
+  box-shadow: 0 -4px 25px rgba(212, 175, 55, 0.35);
+}
+
+.bet-slider-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(18, 21, 28, 0.92);
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+.bet-presets { 
+  display: flex; 
+  gap: 6px; 
+  pointer-events: auto;
+}
+
+.preset-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e5e7eb;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.15s ease;
+}
+
+.preset-pill:hover {
+  background: rgba(212, 175, 55, 0.25);
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+}
+
+.preset-pill:active {
+  transform: scale(0.95);
+}
+
+.slider-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  pointer-events: auto;
+}
+
+.poker-range-slider {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: #2d333b;
+  outline: none;
+  accent-color: #d4af37;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.bet-input-display {
+  background: #0f1115;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: var(--gold-primary);
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 6px;
+  min-width: 95px;
+  text-align: center;
+}
+
+.buttons-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.poker-action-btn {
+  flex: 1;
+  max-width: 180px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 10001;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+}
+
+.poker-action-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  filter: grayscale(0.8);
+  box-shadow: none;
+}
+
+.poker-action-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+.poker-action-btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.btn-sub-amount {
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.9;
+  margin-top: 1px;
+}
+
+.btn-fold-action { background: var(--btn-fold); border-color: #ef4444; }
+.btn-check-action { background: var(--btn-call); border-color: #f59e0b; }
+.btn-call-action { background: var(--btn-call); border-color: #f59e0b; }
+.btn-raise-action { background: var(--btn-raise); border-color: #22c55e; }
+.btn-allin-action { background: var(--btn-allin); border-color: #dc2626; }
+
+/* ==========================================================================
+   MODAIS & PAUSA
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 5, 7, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: 90%;
+  max-width: 520px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), var(--gold-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  transform: scale(0.95);
+  transition: transform 0.25s ease;
+  pointer-events: auto;
+}
+
+.modal-overlay.active .modal-card { transform: scale(1); }
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding-bottom: 12px;
+}
+
+.modal-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--gold-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.modal-close:hover { color: #ffffff; }
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-card-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.stat-card-label { font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); }
+.stat-card-val { font-size: 1.15rem; font-weight: 800; color: var(--gold-primary); }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: 0.8rem; font-weight: 600; color: #d1d5db; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.poker-input {
+  background: #0f1115;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.poker-input:focus { border-color: var(--gold-primary); box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+
+.primary-btn {
+  background: var(--gold-metallic);
+  color: #111827;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.primary-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.2s ease;
+}
+
+.secondary-btn:hover { background: rgba(255, 255, 255, 0.15); border-color: #ffffff; }
+
+.danger-btn {
+  background: linear-gradient(135deg, #991b1b 0%, #450a0a 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 11px 18px;
+  border-radius: 8px;
+  border: 1px solid #ef4444;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.2s ease;
+}
+
+.danger-btn:hover { filter: brightness(1.15); transform: translateY(-2px); }
+
+/* Chat */
+.chat-drawer {
+  position: absolute;
+  top: 54px;
+  right: 15px;
+  width: 280px;
+  height: 360px;
+  background: rgba(14, 16, 20, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  z-index: 11000;
+  backdrop-filter: blur(10px);
+  transform: translateX(320px);
+  transition: transform 0.3s ease;
+}
+
+.chat-drawer.open { transform: translateX(0); }
+.chat-header { padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.82rem; font-weight: 700; color: var(--gold-primary); display: flex; justify-content: space-between; align-items: center; }
+.chat-messages { flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; font-size: 0.78rem; }
+.chat-msg { line-height: 1.3; }
+.chat-msg .sender { font-weight: 700; color: var(--gold-primary); }
+.chat-msg.system { color: #9ca3af; font-style: italic; }
+.chat-input-bar { display: flex; padding: 8px; gap: 6px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.chat-input-bar input { flex: 1; background: #090a0d; border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff; padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; outline: none; }
+.chat-send-btn { background: var(--gold-metallic); border: none; color: #111827; padding: 0 10px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+
+.table-announcement-toast {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.85);
+  background: rgba(10, 12, 16, 0.95);
+  border: 1px solid var(--gold-primary);
+  padding: 10px 24px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 20px rgba(212, 175, 55, 0.4);
+  color: #ffffff;
+  z-index: 15000;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.table-announcement-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.announcement-title { font-family: 'Cinzel', Georgia, serif; font-weight: 800; font-size: 1.15rem; color: var(--gold-primary); }
+.announcement-sub { font-size: 0.78rem; color: #d1d5db; margin-top: 2px; }
+
+/* ==========================================================================
+   RESPONSIVIDADE (MOBILE / TABLET / DESKTOP)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .hero-banner-title { font-size: 1.8rem; }
+  .poker-table-25d { width: 92vw; height: 54vh; }
+  .player-box { width: 110px; padding: 4px 6px; }
+  .player-seat .poker-card { width: 38px; height: 54px; }
+  .player-seat.seat-pos-0 .poker-card { width: 56px; height: 78px; }
+  .action-control-bar { padding: 6px 10px 10px; }
+  .poker-action-btn { height: 44px; font-size: 0.78rem; }
+}
+
+@media (max-width: 600px) {
+  #screen-lobby { padding: 12px; }
+  .lobby-header { padding: 8px 12px; }
+  .lobby-brand-titles { display: none; }
+  .hero-banner-title { font-size: 1.4rem; letter-spacing: 2px; }
+  .lobby-menu-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lobby-menu-card { padding: 14px 10px; gap: 8px; }
+  .card-icon-wrapper { width: 44px; height: 44px; font-size: 1.3rem; }
+  .card-title { font-size: 0.88rem; }
+  .card-desc { display: none; }
+  .table-info-chips { display: none; }
+  .poker-table-25d { width: 96vw; height: 50vh; }
+  .seat-pos-1, .seat-pos-2 { left: 4%; }
+  .seat-pos-4, .seat-pos-5 { left: 96%; }
+  .player-box { width: 84px; padding: 2px 4px; }
+  .player-avatar { width: 22px; height: 22px; font-size: 0.8rem; }
+  .player-name { font-size: 0.62rem; }
+  .player-chips-display { font-size: 0.62rem; }
+  .hand-strength-banner { bottom: 104px; font-size: 0.72rem; padding: 2px 10px; }
+  .bet-presets { display: none; }
+  .buttons-group { gap: 6px; }
+  .poker-action-btn { height: 42px; font-size: 0.72rem; }
+}
