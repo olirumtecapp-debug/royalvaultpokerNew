@@ -124,36 +124,7 @@ class RoyalVaultApp {
     // 4. Iniciar Jogo Solo
     const btnStartSolo = document.getElementById('btn-start-solo');
     if (btnStartSolo) {
-      btnStartSolo.onclick = (e) => {
-        e.preventDefault();
-        try { window.SoundSys.ensureContext(); } catch(err){}
-        const heroNameInput = document.getElementById('solo-player-name');
-        const heroName = (heroNameInput && heroNameInput.value.trim()) || this.playerProfile.name;
-        
-        const buyInEl = document.getElementById('solo-buyin');
-        const buyIn = Number(buyInEl ? buyInEl.value : 10000) || 10000;
-        
-        const blindsEl = document.getElementById('solo-blinds');
-        const blinds = (blindsEl ? blindsEl.value : '50/100').split('/');
-        this.smallBlind = Number(blinds[0]) || 50;
-        this.bigBlind = Number(blinds[1]) || 100;
-        
-        const diffEl = document.getElementById('solo-difficulty');
-        this.difficulty = diffEl ? diffEl.value : 'pro';
-        
-        const themeEl = document.getElementById('solo-table-theme');
-        const theme = themeEl ? themeEl.value : 'emerald';
-        
-        const envEl = document.getElementById('solo-environment');
-        const env = envEl ? envEl.value : 'vegas';
-
-        this.playerProfile.name = heroName;
-        this.savePlayerProfile();
-        this.currentEnv = env;
-        
-        document.getElementById('solo-modal').classList.remove('active');
-        this.startSoloGame(heroName, buyIn, theme, env);
-      };
+      btnStartSolo.onclick = (e) => this.handleStartSolo(e);
     }
 
     // 5. Hospedar Sala Online
@@ -341,6 +312,38 @@ class RoyalVaultApp {
       if (window.PokerUI.betDisplay) window.PokerUI.betDisplay.textContent = `R$ ${target.toLocaleString('pt-BR')}`;
       if (window.PokerUI.raiseAmountSpan) window.PokerUI.raiseAmountSpan.textContent = `R$ ${target.toLocaleString('pt-BR')}`;
     }
+  }
+
+  handleStartSolo(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    try { window.SoundSys.ensureContext(); } catch(err){}
+    const heroNameInput = document.getElementById('solo-player-name');
+    const heroName = (heroNameInput && heroNameInput.value.trim()) || this.playerProfile.name;
+    
+    const buyInEl = document.getElementById('solo-buyin');
+    const buyIn = Number(buyInEl ? buyInEl.value : 10000) || 10000;
+    
+    const blindsEl = document.getElementById('solo-blinds');
+    const blinds = (blindsEl ? blindsEl.value : '50/100').split('/');
+    this.smallBlind = Number(blinds[0]) || 50;
+    this.bigBlind = Number(blinds[1]) || 100;
+    
+    const diffEl = document.getElementById('solo-difficulty');
+    this.difficulty = diffEl ? diffEl.value : 'pro';
+    
+    const themeEl = document.getElementById('solo-table-theme');
+    const theme = themeEl ? themeEl.value : 'emerald';
+    
+    const envEl = document.getElementById('solo-environment');
+    const env = envEl ? envEl.value : 'vegas';
+
+    this.playerProfile.name = heroName;
+    this.savePlayerProfile();
+    this.currentEnv = env;
+    
+    const modal = document.getElementById('solo-modal');
+    if (modal) modal.classList.remove('active');
+    this.startSoloGame(heroName, buyIn, theme, env);
   }
 
   /**

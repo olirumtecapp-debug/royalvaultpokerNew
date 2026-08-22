@@ -1289,7 +1289,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 20000;
+  z-index: 99999;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
@@ -1297,7 +1297,7 @@ html, body {
 
 .modal-overlay.active {
   opacity: 1;
-  pointer-events: auto;
+  pointer-events: auto !important;
 }
 
 .modal-card {
@@ -1314,7 +1314,8 @@ html, body {
   position: relative;
   transform: scale(0.95);
   transition: transform 0.25s ease;
-  pointer-events: auto;
+  pointer-events: auto !important;
+  z-index: 100000 !important;
 }
 
 .modal-overlay.active .modal-card { transform: scale(1); }
@@ -1376,6 +1377,12 @@ html, body {
 .form-group { display: flex; flex-direction: column; gap: 6px; }
 .form-label { font-size: 0.8rem; font-weight: 600; color: #d1d5db; text-transform: uppercase; letter-spacing: 0.5px; }
 
+input, select, textarea, button, .poker-input, .primary-btn, .secondary-btn, .modal-close, .modal-cancel, .lobby-menu-card, .poker-action-btn {
+  user-select: auto !important;
+  -webkit-user-select: auto !important;
+  pointer-events: auto !important;
+}
+
 .poker-input {
   background: #0f1115;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1385,6 +1392,13 @@ html, body {
   font-size: 0.95rem;
   font-family: inherit;
   outline: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 20005;
+}
+
+.poker-input[type="text"] {
+  cursor: text !important;
 }
 
 .poker-input:focus { border-color: var(--gold-primary); box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
@@ -1401,6 +1415,8 @@ html, body {
   border: none;
   cursor: pointer;
   pointer-events: auto;
+  position: relative;
+  z-index: 20005;
   transition: all 0.2s ease;
   box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
 }

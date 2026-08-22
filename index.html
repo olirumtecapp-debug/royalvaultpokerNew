@@ -265,7 +265,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title"><span>👑</span> MESA SOLO (CONTRA IA)</div>
-        <button class="modal-close">&times;</button>
+        <button class="modal-close" onclick="document.getElementById('solo-modal').classList.remove('active')">&times;</button>
       </div>
       <div class="modal-body">
         <div class="form-group">
@@ -314,7 +314,7 @@
             <option value="obsidian">Preto Obsidiana (Clube Privado)</option>
           </select>
         </div>
-        <button class="primary-btn" id="btn-start-solo">OCUPAR MEU LUGAR NA MESA</button>
+        <button class="primary-btn" id="btn-start-solo" onclick="window.App.handleStartSolo(event)">OCUPAR MEU LUGAR NA MESA</button>
       </div>
     </div>
   </div>
