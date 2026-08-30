@@ -407,13 +407,77 @@ class PokerUI {
     }
   }
 
-  updateHandStrength(text) {
+  updateHandStrength(text, drawText = null) {
+    if (!this.handStrengthBanner) return;
     if (!text) {
       this.handStrengthBanner.style.display = 'none';
       return;
     }
     this.handStrengthBanner.style.display = 'flex';
-    this.handStrengthText.textContent = text;
+    if (this.handStrengthText) {
+      this.handStrengthText.textContent = text;
+    }
+    
+    // Draw badge if present
+    let drawEl = this.handStrengthBanner.querySelector('.hand-strength-draw');
+    if (drawText) {
+      if (!drawEl) {
+        drawEl = document.createElement('span');
+        drawEl.className = 'hand-strength-draw';
+        this.handStrengthBanner.appendChild(drawEl);
+      }
+      drawEl.textContent = drawText;
+      drawEl.style.display = 'inline-block';
+    } else if (drawEl) {
+      drawEl.style.display = 'none';
+    }
+  }
+
+  highlightWinningCards(winningCards) {
+    if (!winningCards || winningCards.length === 0) return;
+    const cardIds = winningCards.map(c => typeof c === 'object' ? c.id : c);
+    
+    // Highlight matching cards on table and player hands
+    document.querySelectorAll('.poker-card').forEach(cardEl => {
+      const cid = cardEl.dataset.id;
+      if (cid && cardIds.includes(cid)) {
+        cardEl.classList.add('winning-card-glow');
+      }
+    });
+  }
+
+  clearWinningGlow() {
+    document.querySelectorAll('.winning-card-glow').forEach(c => {
+      c.classList.remove('winning-card-glow');
+    });
+  }
+
+  animateChipsToWinner(winnerSeatIndex) {
+    const winnerSeat = document.getElementById(`player-seat-${winnerSeatIndex}`);
+    const potCenter = document.querySelector('.felt-center-pot');
+    if (!winnerSeat || !potCenter) return;
+
+    const potRect = potCenter.getBoundingClientRect();
+    const seatRect = winnerSeat.getBoundingClientRect();
+
+    for (let i = 0; i < 6; i++) {
+      const chip = document.createElement('div');
+      chip.className = 'flying-chip';
+      chip.style.left = `${potRect.left + potRect.width / 2 - 14 + (Math.random() * 20 - 10)}px`;
+      chip.style.top = `${potRect.top + potRect.height / 2 - 14 + (Math.random() * 20 - 10)}px`;
+      document.body.appendChild(chip);
+
+      setTimeout(() => {
+        chip.style.left = `${seatRect.left + seatRect.width / 2 - 14}px`;
+        chip.style.top = `${seatRect.top + seatRect.height / 2 - 14}px`;
+        chip.style.opacity = '0.2';
+        chip.style.transform = 'scale(0.6)';
+      }, 50 + i * 80);
+
+      setTimeout(() => {
+        chip.remove();
+      }, 1000 + i * 80);
+    }
   }
 
   showVictoryBanner(title, subtitle) {

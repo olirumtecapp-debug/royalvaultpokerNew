@@ -52,31 +52,31 @@
       </div>
 
       <div class="lobby-menu-grid">
-        <div class="lobby-menu-card primary-card" id="btn-menu-solo">
+        <div class="lobby-menu-card primary-card" id="btn-menu-solo" onclick="if(window.App) window.App.openSoloModal()">
           <div class="card-icon-wrapper">🤖</div>
           <h3 class="card-title">Mesa Solo (Vs IA)</h3>
           <p class="card-desc">Mesa oval realista contra 5 oponentes com estilos únicos.</p>
         </div>
 
-        <div class="lobby-menu-card primary-card" id="btn-menu-online">
+        <div class="lobby-menu-card primary-card" id="btn-menu-online" onclick="if(window.App) window.App.openOnlineModal()">
           <div class="card-icon-wrapper">🌐</div>
           <h3 class="card-title">Mesa Online (Amigos)</h3>
           <p class="card-desc">Crie salas privadas com código de 6 dígitos para jogar em grupo.</p>
         </div>
 
-        <div class="lobby-menu-card" id="btn-menu-stats">
+        <div class="lobby-menu-card" id="btn-menu-stats" onclick="if(window.App) window.App.openStatsModal()">
           <div class="card-icon-wrapper">📊</div>
           <h3 class="card-title">Estatísticas</h3>
           <p class="card-desc">Acompanhe seu histórico de vitórias, maior pote e taxa de acertos.</p>
         </div>
 
-        <div class="lobby-menu-card" id="btn-menu-settings">
+        <div class="lobby-menu-card" id="btn-menu-settings" onclick="if(window.App) window.App.openSettingsModal()">
           <div class="card-icon-wrapper">⚙️</div>
           <h3 class="card-title">Cenários & Sons</h3>
           <p class="card-desc">Escolha entre Cassino Vegas, Penthouse, Subterrâneo ou Terraço.</p>
         </div>
 
-        <div class="lobby-menu-card" id="btn-menu-rules">
+        <div class="lobby-menu-card" id="btn-menu-rules" onclick="if(window.App) window.App.openRulesModal()">
           <div class="card-icon-wrapper">📖</div>
           <h3 class="card-title">Regras & Mãos</h3>
           <p class="card-desc">Consulte a hierarquia oficial das combinações de Texas Hold'em.</p>

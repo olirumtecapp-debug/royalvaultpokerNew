@@ -1541,3 +1541,183 @@ input, select, textarea, button, .poker-input, .primary-btn, .secondary-btn, .mo
   .buttons-group { gap: 6px; }
   .poker-action-btn { height: 42px; font-size: 0.72rem; }
 }
+
+
+/* ==========================================================================
+   MELHORIAS: BRILHO DE CARTAS VENCEDORAS, ANIMAÇÃO DE FICHAS E MOBILE POLISH
+   ========================================================================== */
+
+/* 1. Destaque Dourado nas Cartas Vencedoras no Showdown */
+.poker-card.winning-card-glow {
+  border: 2px solid #ffe600 !important;
+  box-shadow: 0 0 25px rgba(255, 230, 0, 0.95), 0 0 45px rgba(212, 175, 55, 0.6) !important;
+  transform: translateY(-10px) scale(1.1) !important;
+  z-index: 100 !important;
+  animation: winnerCardPulse 1.2s infinite alternate ease-in-out !important;
+}
+
+@keyframes winnerCardPulse {
+  0% {
+    box-shadow: 0 0 15px rgba(255, 230, 0, 0.7), 0 0 30px rgba(212, 175, 55, 0.4);
+    transform: translateY(-8px) scale(1.08);
+  }
+  100% {
+    box-shadow: 0 0 35px rgba(255, 230, 0, 1), 0 0 60px rgba(212, 175, 55, 0.9);
+    transform: translateY(-12px) scale(1.14);
+  }
+}
+
+/* 2. Badge de Assistente de Leitura de Mão em Tempo Real */
+.hand-strength-banner {
+  position: absolute;
+  bottom: 115px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(20, 24, 33, 0.95) 0%, rgba(32, 28, 14, 0.95) 100%);
+  border: 1.5px solid var(--gold-primary);
+  border-radius: 20px;
+  padding: 4px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8), 0 0 12px rgba(212, 175, 55, 0.4);
+  white-space: nowrap;
+  z-index: 30;
+  pointer-events: none;
+  animation: badgeIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hand-strength-banner .badge-sparkle {
+  font-size: 14px;
+  color: #ffd700;
+  animation: spinSlow 4s linear infinite;
+}
+
+.hand-strength-text {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #fff3b0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.hand-strength-draw {
+  font-size: 10px;
+  font-weight: 700;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.15);
+  padding: 1px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+@keyframes badgeIn {
+  from { opacity: 0; transform: translate(-50%, 8px) scale(0.9); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 3. Fichas Animadas Voando para o Vencedor */
+.flying-chip {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd700 0%, #aa8010 100%);
+  border: 2px dashed #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 215, 0, 0.8);
+  z-index: 200;
+  pointer-events: none;
+  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 4. Otimização e Ajuste Fino para Telas Mobile */
+@media (max-width: 768px) {
+  .table-viewport {
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .poker-table-25d {
+    width: 96vw;
+    height: 52vh;
+    min-height: 280px;
+    max-height: 400px;
+    margin-top: -15px;
+  }
+
+  .felt-center-pot {
+    top: 36%;
+  }
+
+  .pot-amount {
+    font-size: 15px;
+  }
+
+  .community-cards-rack {
+    top: 54%;
+    gap: 4px;
+  }
+
+  .community-cards-rack .poker-card,
+  .community-cards-rack .card-slot-placeholder {
+    width: 38px;
+    height: 54px;
+  }
+
+  .player-seat {
+    transform: scale(0.82);
+  }
+
+  .seat-pos-0 {
+    bottom: 0px !important;
+    left: 50% !important;
+    transform: translateX(-50%) scale(0.9) !important;
+  }
+
+  .seat-pos-1 { left: 4% !important; bottom: 20% !important; }
+  .seat-pos-2 { left: 4% !important; top: 12% !important; }
+  .seat-pos-3 { top: 2% !important; left: 50% !important; transform: translateX(-50%) scale(0.8) !important; }
+  .seat-pos-4 { right: 4% !important; top: 12% !important; }
+  .seat-pos-5 { right: 4% !important; bottom: 20% !important; }
+
+  /* Barra de Ações Mobile */
+  .action-control-bar {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .action-buttons-grid {
+    gap: 5px;
+  }
+
+  .btn-action-primary {
+    padding: 10px 6px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+
+  .preset-pills-row {
+    gap: 3px;
+  }
+
+  .preset-pill {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+
+  .hand-strength-banner {
+    top: -32px;
+    padding: 3px 10px;
+  }
+
+  .hand-strength-text {
+    font-size: 10px;
+  }
+}

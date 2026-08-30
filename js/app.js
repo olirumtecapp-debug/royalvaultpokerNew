@@ -257,33 +257,33 @@ class RoyalVaultApp {
   }
 
   openSoloModal() {
-    const m = document.getElementById('solo-modal');
+    const m = document.getElementById('modal-solo') || document.getElementById('solo-modal');
     if (m) m.classList.add('active');
   }
 
   openOnlineModal() {
-    const m = document.getElementById('online-modal');
+    const m = document.getElementById('modal-online') || document.getElementById('online-modal');
     if (m) m.classList.add('active');
   }
 
   openStatsModal() {
     window.PokerUI.updateStatsModal(this.playerStats);
-    const m = document.getElementById('stats-modal');
+    const m = document.getElementById('modal-stats') || document.getElementById('stats-modal');
     if (m) m.classList.add('active');
   }
 
   openSettingsModal() {
-    const m = document.getElementById('settings-modal');
+    const m = document.getElementById('modal-settings') || document.getElementById('settings-modal');
     if (m) m.classList.add('active');
   }
 
   openRulesModal() {
-    const m = document.getElementById('rules-modal');
+    const m = document.getElementById('modal-rules') || document.getElementById('rules-modal');
     if (m) m.classList.add('active');
   }
 
   openPauseModal() {
-    const m = document.getElementById('pause-modal');
+    const m = document.getElementById('modal-pause') || document.getElementById('pause-modal');
     if (m) m.classList.add('active');
   }
 
@@ -383,6 +383,7 @@ class RoyalVaultApp {
     if (this.gameMode === 'lobby') return;
     this.handInProgress = true;
     this.currentPhase = FASES_DO_JOGO.PRE_FLOP;
+    window.PokerUI.clearWinningGlow();
 
     // Recarrega bots zerados
     this.players.forEach(p => {
@@ -769,13 +770,23 @@ class RoyalVaultApp {
     }
 
     const availableCards = [...hero.holeCards, ...this.communityCards];
+    const drawInfo = (this.communityCards.length >= 3 && this.communityCards.length < 5) 
+      ? window.PokerEngine.HandEvaluator.detectDraws(availableCards) 
+      : null;
+
     if (availableCards.length >= 5) {
       const evalHand = window.PokerEngine.HandEvaluator.evaluate(availableCards);
-      window.PokerUI.updateHandStrength(`Sua Mão: ${evalHand.name}`);
-    } else {
+      window.PokerUI.updateHandStrength(`✨ ${evalHand.name}`, drawInfo);
+    } else if (availableCards.length >= 2) {
       const c1 = hero.holeCards[0];
       const c2 = hero.holeCards[1];
-      window.PokerUI.updateHandStrength(`Suas Cartas: ${c1.rankName}${c1.suit} ${c2.rankName}${c2.suit}`);
+      let desc = `🎴 Cartas: ${c1.rankName}${c1.suit} ${c2.rankName}${c2.suit}`;
+      if (c1.rank === c2.rank) {
+        desc = `👑 Par Inicial de ${c1.rankName}s`;
+      } else if (c1.suit === c2.suit) {
+        desc = `💎 Conectores de ${window.PokerEngine.NOMES_NAIPES[c1.suit] || c1.suit}`;
+      }
+      window.PokerUI.updateHandStrength(desc, null);
     }
   }
 

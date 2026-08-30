@@ -123,6 +123,46 @@ class HandEvaluator {
     return bestHand;
   }
 
+  /**
+   * Detecta tentativas de Flush (4 cartas) ou Sequência (4 cartas)
+   */
+  static detectDraws(cards) {
+    if (!cards || cards.length < 4) return null;
+    const suits = {};
+    const ranks = [];
+    cards.forEach(c => {
+      suits[c.suit] = (suits[c.suit] || 0) + 1;
+      if (!ranks.includes(c.rank)) ranks.push(c.rank);
+    });
+
+    // Flush Draw (4 cartas do mesmo naipe)
+    for (const [suit, count] of Object.entries(suits)) {
+      if (count === 4) {
+        return `4 cartas p/ Flush de ${NOMES_NAIPES[suit] || suit}`;
+      }
+    }
+
+    // Straight Draw (4 cartas conectadas)
+    ranks.sort((a, b) => a - b);
+    if (ranks.includes(14)) ranks.unshift(1); // Ace low for straight
+    let consecutive = 1;
+    let maxConsecutive = 1;
+    for (let i = 0; i < ranks.length - 1; i++) {
+      if (ranks[i + 1] - ranks[i] === 1) {
+        consecutive++;
+        if (consecutive > maxConsecutive) maxConsecutive = consecutive;
+      } else if (ranks[i + 1] !== ranks[i]) {
+        consecutive = 1;
+      }
+    }
+    if (maxConsecutive === 4) {
+      return '4 cartas p/ Sequência';
+    }
+
+    return null;
+  }
+}
+
   static getCombinations(arr, k) {
     if (k === 1) return arr.map(e => [e]);
     if (k === arr.length) return [arr];
