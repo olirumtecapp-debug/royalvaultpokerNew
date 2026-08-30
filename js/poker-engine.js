@@ -161,7 +161,6 @@ class HandEvaluator {
 
     return null;
   }
-}
 
   static getCombinations(arr, k) {
     if (k === 1) return arr.map(e => [e]);
